@@ -8,6 +8,13 @@ const LEAGUES = {
     'TKBL': { name: 'Türkiye Kadınlar Basketbol Ligi', nameEn: "Women's First League", tier: 'Women Tier 2', color: '#BA55D3' },
     'BGL': { name: 'Basketbol Gelişim Ligi Erkek', nameEn: 'U20 Men Development', tier: 'U20 Men', color: '#FF8C00' },
     'KBGL': { name: 'Kadın Basketbol Gelişim Ligi', nameEn: 'U20 Women Development', tier: 'U20 Women', color: '#FF69B4' },
+    // Istanbul local youth leagues (TBF İstanbul weekly programs, Development Center games)
+    'U18E': { name: 'İstanbul U18 Erkekler', nameEn: 'Istanbul U18 Boys', tier: 'U18 Boys', color: '#4E342E' },
+    'U18K': { name: 'İstanbul U18 Kızlar', nameEn: 'Istanbul U18 Girls', tier: 'U18 Girls', color: '#8D6E63' },
+    'U16E': { name: 'İstanbul U16 Erkekler', nameEn: 'Istanbul U16 Boys', tier: 'U16 Boys', color: '#3949AB' },
+    'U16K': { name: 'İstanbul U16 Kızlar', nameEn: 'Istanbul U16 Girls', tier: 'U16 Girls', color: '#7986CB' },
+    'U14E': { name: 'İstanbul U14 Erkekler', nameEn: 'Istanbul U14 Boys', tier: 'U14 Boys', color: '#2E7D32' },
+    'U14K': { name: 'İstanbul U14 Kızlar', nameEn: 'Istanbul U14 Girls', tier: 'U14 Girls', color: '#66BB6A' },
     // European Leagues (no tiers)
     'EL': { name: 'Euroleague', nameEn: 'Euroleague', tier: '', color: '#E31837' },
     'EC': { name: 'Eurocup', nameEn: 'Eurocup', tier: '', color: '#FF6B00' },
@@ -70,6 +77,10 @@ const VENUES = {
     'Bahçelievler Engelliler Spor Salonu': {
         url: 'https://www.google.com/maps/search/?api=1&query=Bah%C3%A7elievler+Engelliler+Spor+Salonu+Istanbul',
         lat: 40.994539, lon: 28.8576601
+    },
+    'Bayrampaşa Belediyesi Semih Erden Spor Salonu': {
+        url: 'https://www.google.com/maps/search/?api=1&query=Semih+Erden+Spor+Salonu+Bayrampa%C5%9Fa+Istanbul',
+        lat: 41.0569874, lon: 28.8954016
     },
     'Beylikdüzü Spor Salonu': {
         url: 'https://maps.app.goo.gl/zwoVZMEAzgdaqynVA',
@@ -134,11 +145,22 @@ const ISTANBUL_TEAMS = [
     'Fenerbahce U20 Women', 'Galatasaray U20 Women', 'Besiktas U20 Women'
 ];
 
-// Practice week date windows; Efes is shown by default
+// Practice week date windows (one extra day before and after each week); Efes is shown by default
 const PERIODS = {
-    efes: { start: '2026-11-03', end: '2026-11-15' },
-    fenerbahce: { start: '2026-11-30', end: '2026-12-13' }
+    efes: { start: '2026-11-02', end: '2026-11-16' },
+    fenerbahce: { start: '2026-11-29', end: '2026-12-14' },
+    besiktas: { start: '2027-01-11', end: '2027-01-22' }
 };
+
+// Venue lookup; hall-specific names like "Turkcell Basketbol Gelişim Merkezi (C2 Ülker Go Ahead)"
+// fall back to the building's entry, and share its map pin
+function baseVenue(name) {
+    return (name || '').replace(/\s*\([^)]*\)$/, '');
+}
+
+function getVenueInfo(name) {
+    return VENUES[name] || VENUES[baseVenue(name)];
+}
 
 let allGames = [];
 let map = null;
@@ -371,7 +393,7 @@ function renderTable(games) {
     tbody.innerHTML = games.map(game => {
         const league = LEAGUES[game.league] || { color: '#666' };
         const formattedDate = formatDate(game.date);
-        const venueInfo = VENUES[game.venue];
+        const venueInfo = getVenueInfo(game.venue);
         const mapsUrl = venueInfo ? venueInfo.url : (game.lat && game.lon ? `https://www.google.com/maps?q=${game.lat},${game.lon}` : '');
 
         return `
@@ -432,7 +454,7 @@ function renderCalendar(games) {
             .sort((a, b) => (a.time || '').localeCompare(b.time || ''))
             .map(game => {
                 const league = LEAGUES[game.league] || { color: '#666' };
-                const venueInfo = VENUES[game.venue];
+                const venueInfo = getVenueInfo(game.venue);
                 const mapsUrl = venueInfo ? venueInfo.url : (game.lat && game.lon ? `https://www.google.com/maps?q=${game.lat},${game.lon}` : '#');
                 return `
                     <a href="${mapsUrl}" target="_blank" class="calendar-game" style="border-left-color: ${league.color}" title="${game.venue || 'Venue TBD'}">
@@ -483,17 +505,17 @@ function renderMapMarkers(games) {
     // Group games by venue
     const venueGames = {};
     games.forEach(game => {
-        const venueInfo = VENUES[game.venue];
+        const venueInfo = getVenueInfo(game.venue);
         const lat = venueInfo ? venueInfo.lat : parseFloat(game.lat);
         const lon = venueInfo ? venueInfo.lon : parseFloat(game.lon);
 
         if (lat && lon) {
-            const key = `${game.venue}`;
+            const key = baseVenue(game.venue);
             if (!venueGames[key]) {
                 venueGames[key] = {
                     lat: lat,
                     lon: lon,
-                    venue: game.venue,
+                    venue: key,
                     games: []
                 };
             }
@@ -561,7 +583,7 @@ function createPopupContent(venue) {
             <div class="popup-game">
                 <span class="popup-league" style="background: ${league.color}">${game.league}</span>
                 <p><strong>${game.homeTeam}</strong> vs ${game.awayTeam}</p>
-                <p>${formatDate(game.date)} ${game.time || ''}</p>
+                <p>${formatDate(game.date)} ${game.time || ''}${game.venue !== venue.venue ? ` · ${game.venue.slice(venue.venue.length).trim().replace(/^\(|\)$/g, '')}` : ''}</p>
                 ${game.ticketUrl ? `<a href="${game.ticketUrl}" target="_blank">Tickets →</a>` : ''}
             </div>
         `;

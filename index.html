@@ -32,8 +32,9 @@
         <section class="calendar-section">
             <h2>Game Calendar <span class="tr">Maç Takvimi</span></h2>
             <div class="period-switch" role="group" aria-label="Practice week">
-                <button type="button" class="period-btn" data-period="efes">Efes Week <span class="period-dates">Nov 3–15</span></button>
-                <button type="button" class="period-btn" data-period="fenerbahce">Fenerbahçe Week <span class="period-dates">Nov 30–Dec 13</span></button>
+                <button type="button" class="period-btn" data-period="efes">Efes Week <span class="period-dates">Nov 2–16</span></button>
+                <button type="button" class="period-btn" data-period="fenerbahce">Fenerbahçe Week <span class="period-dates">Nov 29–Dec 14</span></button>
+                <button type="button" class="period-btn" data-period="besiktas">Beşiktaş Week <span class="period-dates">Jan 11–22</span></button>
             </div>
             <div class="calendar-container" id="calendar-container">
                 <!-- Calendar days will be rendered here -->
@@ -54,7 +55,7 @@
                 </div>
                 <div class="filter-group">
                     <label for="league-filter">Leagues <span class="tr">Ligler</span></label>
-                    <select id="league-filter" multiple size="11">
+                    <select id="league-filter" multiple size="13">
                         <option value="EL">Euroleague</option>
                         <option value="EC">Eurocup</option>
                         <option value="BCL">Basketball Champions League</option>
@@ -63,10 +64,17 @@
                         <option value="ECW">Eurocup Women</option>
                         <option value="BSL">BSL - Basketbol Süper Ligi</option>
                         <option value="TBL">TBL - Türkiye Basketbol Ligi</option>
+                        <option value="TB2L">TB2L - Türkiye Basketbol 2. Ligi</option>
                         <option value="KBSL">KBSL - Kadınlar Basketbol Süper Ligi</option>
                         <option value="TKBL">TKBL - Türkiye Kadınlar Basketbol Ligi</option>
                         <option value="BGL">BGL - Basketbol Gelişim Ligi Erkek</option>
                         <option value="KBGL">KBGL - Kadın Basketbol Gelişim Ligi</option>
+                        <option value="U18E">U18E - İstanbul U18 Erkekler</option>
+                        <option value="U18K">U18K - İstanbul U18 Kızlar</option>
+                        <option value="U16E">U16E - İstanbul U16 Erkekler</option>
+                        <option value="U16K">U16K - İstanbul U16 Kızlar</option>
+                        <option value="U14E">U14E - İstanbul U14 Erkekler</option>
+                        <option value="U14K">U14K - İstanbul U14 Kızlar</option>
                     </select>
                     <small>Hold Ctrl/Cmd to select multiple</small>
                 </div>
@@ -183,6 +191,14 @@
                                 Gençler Ligi (Men)</a></li>
                         <li><a href="https://www.tbf.org.tr/ligler/bglk-2026-2027/maclar" target="_blank">KBGL -
                                 Basketbol Gençler Ligi (Women)</a></li>
+                    </ul>
+                </div>
+                <div class="source-category">
+                    <h4>Istanbul Youth Leagues</h4>
+                    <ul>
+                        <li><a href="https://www.tbf.org.tr/istanbul/ligler" target="_blank">TBF İstanbul - Ligler</a></li>
+                        <li><a href="https://drive.google.com/drive/folders/0ByPao_qBUjN-YXJZSG5Fancybmc?resourcekey=0-MKTgAd4XnpTp7S5flJBKuA"
+                                target="_blank">TBF İstanbul - Weekly Game Programs (Excel)</a></li>
                     </ul>
                 </div>
             </div>
