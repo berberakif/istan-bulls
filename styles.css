@@ -250,6 +250,29 @@ section h3 {
     margin-left: 0.25rem;
 }
 
+.weekend-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.weekend-toggle[hidden] {
+    display: none;
+}
+
+.weekend-toggle input {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
 /* Filters Section */
 .filters-section {
     background: var(--bg-card);

@@ -234,6 +234,15 @@ date,time,league,homeTeam,homeCoach,awayTeam,awayCoach,venue,city,lat,lon,ticket
 2026-12-13,16:30,TBL,FENERBAHÇE GELİŞİM,,DARÜŞŞAFAKA,,Fenerbahçe Metro Enerji Spor Salonu,Istanbul,40.9938,29.106,,HT SPOR
 2026-12-13,18:00,BSL,BEŞİKTAŞ,,YUKATEL DENİZLİ BASKET,,Beşiktaş Akatlar Spor Kompleksi,Istanbul,41.0871,29.0241,,beINSports
 2026-12-14,18:30,TKBL,FENERBAHÇE GELİŞİM,,MCT TECHNIC KONYA BASKET,,Fenerbahçe Metro Enerji Spor Salonu,Istanbul,40.9938,29.106,,Youtube / TBF TV
+2027-01-09,14:00,TB2L,TEŞVİKİYE,,ANTALYA GENÇLİK SPOR PİZZABULLS,,Caferağa Spor Salonu,Istanbul,40.9884,29.0267,,
+2027-01-09,14:00,TBL,CEDİ OSMAN BASKETBOL,,iLab BASKETBOL,,Gazanfer Bilge Spor Salonu,Istanbul,41.0271,28.592,,Youtube / TBF TV
+2027-01-09,15:00,KBSL,İSTANBUL GENÇLİK SPOR,,ÇİMSA ÇBK MERSİN,,Başakşehir Spor Kompleksi,Istanbul,41.108,28.7806,,Youtube / TBF TV
+2027-01-09,15:30,BSL,BEŞİKTAŞ FUZUL,,TOFAŞ,,Turkcell Basketbol Gelişim Merkezi,Istanbul,40.9945,28.9189,,beINSports
+2027-01-09,19:00,TB2L,GÜNGÖREN DORUK,,AKHİSAR BELEDİYE,,Güngören Spor Kompleksi,Istanbul,41.0179,28.871,,
+2027-01-09,20:30,BSL,ESENLER EROKSPOR,,FENERBAHÇE TARFİN,,Beşiktaş Akatlar Spor Kompleksi,Istanbul,41.0871,29.0241,,beINSports
+2027-01-10,13:00,KBSL,GALATASARAY ÇAĞDAŞ FAKTORING,,EMLAK KONUT,,Sinan Erdem Spor Salonu,Istanbul,40.9886,28.8545,,Youtube / TBF TV
+2027-01-10,14:00,KBSL,FENERBAHÇE TARFİN,,BEŞİKTAŞ BOA,,Fenerbahçe Metro Enerji Spor Salonu,Istanbul,40.9938,29.106,,HT SPOR
+2027-01-10,18:00,BSL,BAHÇEŞEHİR KOLEJİ,,GALATASARAY MCT TECHNIC,,Sinan Erdem Spor Salonu,Istanbul,40.9886,28.8545,,beINSports
 2027-01-13,19:00,FEC,ESENLER EROKSPOR,,CLUB BASQUET GIRONA,,Beşiktaş Akatlar Spor Kompleksi,Istanbul,41.0871,29.0241,,
 2027-01-13,20:00,EL,BEŞİKTAŞ FUZUL,,PARTIZAN MOZZART BET BELGRADE,,Turkcell Basketbol Gelişim Merkezi,Istanbul,40.9945,28.9189,,
 2027-01-13,20:00,ELW,FENERBAHÇE TARFİN,,ZVVZ USK PRAHA,,Ülker Spor ve Etkinlik Salonu,Istanbul,40.993,29.1055,,
@@ -256,3 +265,14 @@ date,time,league,homeTeam,homeCoach,awayTeam,awayCoach,venue,city,lat,lon,ticket
 2027-01-22,16:00,TB2L,İ.T.Ü HALKBANK,,KÜTAHYA BELEDİYESPOR,,İTÜ Merkez Spor Salonu,Istanbul,41.1032,29.0222,,
 2027-01-22,18:00,TB2L,BEYLİKDÜZÜ BASKETBOL İHTİSAS,,ALİAĞA PETKİM SPOR GELİŞİM,,Öğretmen Fedai Altun Kapalı Spor Salonu,Istanbul,40.9791,28.6537,,
 2027-01-22,20:30,EL,ANADOLU EFES,,DUBAI BASKETBALL,,Turkcell Basketbol Gelişim Merkezi,Istanbul,40.9945,28.9189,,
+2027-01-23,14:00,KBSL,İSTANBUL GENÇLİK SPOR,,NESİBE AYDIN OKULLARI,,Başakşehir Spor Kompleksi,Istanbul,41.108,28.7806,,Youtube / TBF TV
+2027-01-23,17:30,TKBL,İSTANBUL UTKU,,EMLAK KONUT GELİŞİM,,Bahçelievler Engelliler Spor Salonu,Istanbul,40.9945,28.8577,,Youtube / TBF TV
+2027-01-23,18:00,KBSL,GALATASARAY ÇAĞDAŞ FAKTORING,,MELİKGAZİ BASKETBOL,,Sinan Erdem Spor Salonu,Istanbul,40.9886,28.8545,,Youtube / TBF TV
+2027-01-23,18:00,TB2L,TEŞVİKİYE,,ÇORLU BELEDİYESİ,,Caferağa Spor Salonu,Istanbul,40.9884,29.0267,,
+2027-01-23,18:00,TBL,FENERBAHÇE GELİŞİM,,FİNALSPOR,,Fenerbahçe Metro Enerji Spor Salonu,Istanbul,40.9938,29.106,,Youtube / TBF TV
+2027-01-23,19:00,TB2L,GÜNGÖREN DORUK,,KOCAELİ BÜYÜKŞEHİR BELEDİYE KAĞITSPOR,,Güngören Spor Kompleksi,Istanbul,41.0179,28.871,,
+2027-01-23,TBD,BSL,ANADOLU EFES,,PİZZABULLS BORDO BANDIRMA,,Turkcell Basketbol Gelişim Merkezi,Istanbul,40.9945,28.9189,,
+2027-01-23,TBD,BSL,BAHÇEŞEHİR KOLEJİ,,GLİNT ÇAYIROVA BELEDİYESİ,,Sinan Erdem Spor Salonu,Istanbul,40.9886,28.8545,,
+2027-01-23,TBD,BSL,GALATASARAY MCT TECHNIC,,KARŞIYAKA,,Sinan Erdem Spor Salonu,Istanbul,40.9886,28.8545,,
+2027-01-24,16:30,TBL,iLab BASKETBOL,,YALOVA HAREM SPOR,,Beşiktaş Akatlar Spor Kompleksi,Istanbul,41.0871,29.0241,,HT SPOR
+2027-01-24,18:00,TBL,DARÜŞŞAFAKA,,KEÇİÖREN BELEDİYESİ BAĞLUM,,Darüşşafaka Ayhan Şahenk Spor Salonu,Istanbul,41.1256,29.0296,,Youtube / TBF TV

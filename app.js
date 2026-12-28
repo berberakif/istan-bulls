@@ -145,11 +145,15 @@ const ISTANBUL_TEAMS = [
     'Fenerbahce U20 Women', 'Galatasaray U20 Women', 'Besiktas U20 Women'
 ];
 
-// Practice week date windows (one extra day before and after each week); Beşiktaş is shown by default
+// Practice week date windows (one extra day before and after each week); Beşiktaş is shown by default.
+// "weekends" is the wider window used when the "weekends before and after" checkbox is ticked
 const PERIODS = {
     efes: { start: '2026-11-02', end: '2026-11-16' },
     fenerbahce: { start: '2026-11-29', end: '2026-12-14' },
-    besiktas: { start: '2027-01-11', end: '2027-01-22' }
+    besiktas: {
+        start: '2027-01-11', end: '2027-01-22',
+        weekends: { start: '2027-01-09', end: '2027-01-24' }
+    }
 };
 
 // Venue lookup; hall-specific names like "Turkcell Basketbol Gelişim Merkezi (C2 Ülker Go Ahead)"
@@ -286,6 +290,10 @@ function setupEventListeners() {
             applyFilters();
         });
     });
+    document.getElementById('show-weekends').addEventListener('change', (e) => {
+        setPeriod(activePeriod, e.target.checked);
+        applyFilters();
+    });
     ['start-date', 'end-date'].forEach(id => {
         document.getElementById(id).addEventListener('change', syncPeriodButtons);
     });
@@ -345,24 +353,30 @@ function applyFilters() {
     updateGameCount(filteredGames.length);
 }
 
-// Set the date filters to a practice week window
-function setPeriod(key) {
+// Set the date filters to a practice week window, optionally with the weekends around it
+function setPeriod(key, withWeekends = false) {
     activePeriod = key;
-    document.getElementById('start-date').value = PERIODS[key].start;
-    document.getElementById('end-date').value = PERIODS[key].end;
+    const range = withWeekends ? PERIODS[key].weekends : PERIODS[key];
+    document.getElementById('start-date').value = range.start;
+    document.getElementById('end-date').value = range.end;
     syncPeriodButtons();
 }
 
-// Highlight the period button whose window matches the current dates
+// Highlight the period button whose window matches the current dates, and sync the weekends checkbox
 function syncPeriodButtons() {
     const start = document.getElementById('start-date').value;
     const end = document.getElementById('end-date').value;
+    const matches = range => !!range && range.start === start && range.end === end;
     document.querySelectorAll('.period-btn').forEach(btn => {
         const period = PERIODS[btn.dataset.period];
-        const isActive = period.start === start && period.end === end;
+        const isActive = matches(period) || matches(period.weekends);
         btn.classList.toggle('active', isActive);
         btn.setAttribute('aria-pressed', isActive);
     });
+
+    const weekends = PERIODS[activePeriod].weekends;
+    document.getElementById('weekend-toggle').hidden = !weekends;
+    document.getElementById('show-weekends').checked = matches(weekends);
 }
 
 // Clear all filters (reset to the selected practice week)
