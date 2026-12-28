@@ -145,7 +145,7 @@ const ISTANBUL_TEAMS = [
     'Fenerbahce U20 Women', 'Galatasaray U20 Women', 'Besiktas U20 Women'
 ];
 
-// Practice week date windows (one extra day before and after each week); Efes is shown by default
+// Practice week date windows (one extra day before and after each week); Beşiktaş is shown by default
 const PERIODS = {
     efes: { start: '2026-11-02', end: '2026-11-16' },
     fenerbahce: { start: '2026-11-29', end: '2026-12-14' },
@@ -166,7 +166,7 @@ let allGames = [];
 let map = null;
 let markers = [];
 let popups = [];
-let activePeriod = 'efes';
+let activePeriod = 'besiktas';
 
 // Initialize the application
 document.addEventListener('DOMContentLoaded', async () => {
