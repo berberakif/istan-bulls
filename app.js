@@ -184,6 +184,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     setupEventListeners();
     updateLastUpdated();
     updateDataLastUpdate();
+    initFood();
 });
 
 // Initialize MapLibre GL JS map centered on Istanbul
@@ -423,7 +424,7 @@ function renderTable(games) {
                     ${game.awayTeam}
                     ${game.awayCoach ? `<br><small class="coach">${game.awayCoach}</small>` : ''}
                 </td>
-                <td>${mapsUrl ? `<a href="${mapsUrl}" target="_blank" class="venue-link">${game.venue} 📍</a>` : (game.venue || '-')}</td>
+                <td>${mapsUrl ? `<a href="${mapsUrl}" target="_blank" class="venue-link">${game.venue} 📍</a>` : (game.venue || '-')}${venueInfo ? `<br><a href="#food" class="food-nearby" data-food-venue="${baseVenue(game.venue)}">🍽️ Food nearby</a>` : ''}</td>
                 <td>
                     ${game.ticketUrl ? `<a href="${game.ticketUrl}" target="_blank">🎟️</a>` : ''}
                     ${game.broadcastUrl ? ` <span class="broadcast">${game.broadcastUrl}</span>` : ''}
@@ -606,7 +607,7 @@ function createPopupContent(venue) {
     return `
         <div class="popup-content">
             <h4>${venue.venue}</h4>
-            <p style="font-size: 0.8rem; color: #666; margin-bottom: 8px;">${venue.games.length} game(s)</p>
+            <p style="font-size: 0.8rem; color: #666; margin-bottom: 8px;">${venue.games.length} game(s)${getVenueInfo(venue.venue) ? ` · <a href="#food" class="food-nearby" data-food-venue="${venue.venue}">🍽️ Food nearby</a>` : ''}</p>
             ${gamesHtml}
         </div>
     `;

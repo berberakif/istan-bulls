@@ -109,6 +109,56 @@
             </p>
         </section>
 
+        <!-- Where to Eat Section -->
+        <section class="food-section" id="food">
+            <h2>Where to Eat <span class="tr">Nerede Yenir?</span></h2>
+            <div class="food-controls">
+                <div class="filter-group">
+                    <label for="food-origin">Where are you? <span class="tr">Neredesiniz?</span></label>
+                    <select id="food-origin"></select>
+                    <small id="food-station"></small>
+                </div>
+                <div class="filter-group">
+                    <label for="food-range">How far? <span class="tr">Mesafe</span></label>
+                    <select id="food-range">
+                        <option value="near">Within 3 km</option>
+                        <option value="train" selected>Within 3 km, or a Marmaray ride</option>
+                        <option value="wider">Within 7 km</option>
+                        <option value="all">Anywhere in Istanbul</option>
+                    </select>
+                </div>
+            </div>
+            <div class="food-chips-row" role="group" aria-labelledby="food-budget-label">
+                <span class="food-chips-label" id="food-budget-label">Budget per person <span class="tr">Kişi başı bütçe</span></span>
+                <div class="food-chips" id="food-budget"></div>
+            </div>
+            <div class="food-chips-row" role="group" aria-labelledby="food-food-label">
+                <span class="food-chips-label" id="food-food-label">What do you feel like? <span class="tr">Canınız ne çekiyor?</span></span>
+                <div class="food-chips" id="food-food"></div>
+            </div>
+            <div class="food-chips-row" role="group" aria-labelledby="food-culture-label">
+                <span class="food-chips-label" id="food-culture-label">Cuisine <span class="tr">Mutfak</span></span>
+                <div class="food-chips" id="food-culture"></div>
+            </div>
+            <div class="food-toggles">
+                <label><input type="checkbox" id="food-milor" autocomplete="off"> <span>★ Only Vedat Milor's picks</span></label>
+                <label><input type="checkbox" id="food-on-map" autocomplete="off" checked> <span>Show on the map above (★ = his picks)</span></label>
+                <button type="button" id="food-clear" class="btn-secondary">Clear <span class="tr">Temizle</span></button>
+            </div>
+            <div class="stats-bar"><span id="food-count"></span></div>
+            <div id="food-results"></div>
+            <div class="food-footnote">
+                <p><a href="https://www.youtube.com/@VedatMilorTV" target="_blank" rel="noopener">Vedat Milor</a> is one of
+                    Turkey's best-known food critics. His opinions here are our short English summaries of his videos and of
+                    the <a href="https://www.gurmanatlas.com" target="_blank" rel="noopener">guide he runs with his team</a>.
+                    Follow the links for his own words. Most of his videos carry a mandatory ad label (#zorunlu #reklam), including
+                    some he says are not ads.</p>
+                <p>Distances are straight lines. Prices come from menus on
+                    <a href="https://stambolia.com" target="_blank" rel="noopener">Stambolia</a> where available, otherwise they
+                    are our guess. Checked on 1 and 2 January 2027. Places close and prices rise quickly, so look at the map link before you go.</p>
+            </div>
+        </section>
+
         <!-- Games Table Section -->
         <section class="table-section">
             <h2>Games List <span class="tr">Maç Listesi</span></h2>
@@ -220,6 +270,7 @@
 
     <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="food.js"></script>
     <script src="app.js"></script>
 </body>
 
